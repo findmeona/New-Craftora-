@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carftora | Digital Invitation Studio</title>
+<meta name="description" content="Carftora designs luxury digital invitations: wedding videos, PDF invitations, birthday, engagement, baby shower and save the date designs, delivered on WhatsApp.">
+<meta name="theme-color" content="#34091a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav" id="top">
+  <a class="brand" href="#top"><b>CARFTORA</b><small>Digital Invitation Studio</small></a>
+  <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  <nav id="menu" aria-label="Main">
+    <a href="#catalog">Collections</a>
+    <a href="#how">How It Works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#reviews">Reviews</a>
+    <a class="btn small" href="#contact">Enquire</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-in">
+      <p class="hero-sub">Digital invitations, designed by hand</p>
+      <h1>Your invitation is the first thing they will remember.</h1>
+      <p class="hero-copy">Wedding videos, PDF invitations and save the dates made for your story, and delivered to your guests on WhatsApp.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#catalog">Browse collections</a>
+        <a class="btn ghost light" data-wa target="_blank" rel="noopener" href="#contact">Chat on WhatsApp</a>
+      </div>
+    </div>
+    <a class="scroll" href="#catalog" aria-label="Scroll to collections"></a>
+  </section>
+
+  <div id="catalog">
+    <nav class="pills" id="pills" aria-label="Collections"></nav>
+    <div id="sections"></div>
+  </div>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="lead">From first message to guest-ready invitation, usually within a few days.</p>
+      <ol class="steps">
+        <li class="rv"><b>1</b><h3>Choose a design</h3><p>Pick a favourite from the collections, or ask for something fully custom.</p></li>
+        <li class="rv"><b>2</b><h3>Share your details</h3><p>Send names, date, venue, music and photos to us on WhatsApp.</p></li>
+        <li class="rv"><b>3</b><h3>Review the draft</h3><p>We send a preview. You ask for changes until it feels right.</p></li>
+        <li class="rv"><b>4</b><h3>Send to guests</h3><p>Receive the final file and forward it to every guest in one tap.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cat" id="pricing">
+    <div class="wrap">
+      <h2>Pricing</h2>
+      <p class="lead">Starting prices. Final quotes depend on your design and the changes you need.</p>
+      <div class="plans" id="plans"></div>
+    </div>
+  </section>
+
+  <section class="band dark" id="reviews">
+    <div class="wrap">
+      <h2>Kind words</h2>
+      <p class="demo-note">Demo content: these sample testimonials only show the layout and are not from real customers.</p>
+      <div class="quotes" id="quotes"></div>
+    </div>
+  </section>
+
+  <section class="cat" id="contact">
+    <div class="wrap contact">
+      <div>
+        <h2>Tell us about your celebration</h2>
+        <p class="lead">Fill in a few details and your message opens in WhatsApp, ready to send to our studio.</p>
+        <a class="btn" data-wa target="_blank" rel="noopener" href="#contact">Chat directly on WhatsApp</a>
+      </div>
+      <form id="enq" class="form">
+        <label>Your name<input name="name" required autocomplete="name"></label>
+        <label>Invitation type<select name="type" id="typeSel" required></select></label>
+        <label>Event date<input name="date" type="date"></label>
+        <label>Message<textarea name="msg" rows="3" placeholder="Colours, music, languages, or anything else we should know"></textarea></label>
+        <button class="btn" type="submit">Send enquiry on WhatsApp</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div><b class="flogo">CARFTORA</b><p>Digital Invitation Studio. Luxury invitations for life's biggest days.</p></div>
+    <div id="footLinks"></div>
+    <div><a data-wa target="_blank" rel="noopener" href="#contact">Message us on WhatsApp</a><a href="#how">How it works</a><a href="#pricing">Pricing</a></div>
+  </div>
+  <p class="copy">&copy; <span id="yr"></span> Carftora. All rights reserved.</p>
+</footer>
+
+<dialog id="modal" aria-labelledby="mTitle">
+  <div class="mgrid">
+    <div class="mmedia" id="mMedia"></div>
+    <div class="mbody">
+      <button class="x" type="button" id="mClose" aria-label="Close preview">&times;</button>
+      <h3 id="mTitle"></h3>
+      <p class="fmt" id="mFmt"></p>
+      <p id="mDesc"></p>
+      <p class="price" id="mPrice"></p>
+      <a class="btn" id="mWa" target="_blank" rel="noopener" href="#contact">Enquire on WhatsApp</a>
+    </div>
+  </div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
