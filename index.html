@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Carftora | Digital Invitation Studio</title>
-<meta name="description" content="Carftora designs luxury digital invitations: wedding videos, PDF invitations, birthday, engagement, baby shower and save the date designs, delivered on WhatsApp.">
-<meta name="theme-color" content="#34091a">
+<meta name="description" content="Carftora designs luxury digital invitations: royal wedding invitations, cinematic wedding videos, PDF cards, engagement, birthday, baby shower, save the date and greeting cards, delivered on WhatsApp.">
+<meta name="theme-color" content="#4A1022">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -18,6 +18,7 @@
   <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   <nav id="menu" aria-label="Main">
     <a href="#catalog">Collections</a>
+    <a href="#gallery">Gallery</a>
     <a href="#how">How It Works</a>
     <a href="#pricing">Pricing</a>
     <a href="#reviews">Reviews</a>
@@ -28,12 +29,12 @@
 <main>
   <section class="hero">
     <div class="hero-in">
-      <p class="hero-sub">Digital invitations, designed by hand</p>
-      <h1>Your invitation is the first thing they will remember.</h1>
-      <p class="hero-copy">Wedding videos, PDF invitations and save the dates made for your story, and delivered to your guests on WhatsApp.</p>
+      <p class="hero-sub">CARFTORA</p>
+      <h1>Your Invitation, Your Love Story.</h1>
+      <p class="hero-copy">Beautifully crafted digital invitations for unforgettable celebrations.</p>
       <div class="hero-cta">
-        <a class="btn" href="#catalog">Browse collections</a>
-        <a class="btn ghost light" data-wa target="_blank" rel="noopener" href="#contact">Chat on WhatsApp</a>
+        <a class="btn" href="#catalog">Explore Invitations</a>
+        <a class="btn ghost light" href="#contact">Create Your Invitation</a>
       </div>
     </div>
     <a class="scroll" href="#catalog" aria-label="Scroll to collections"></a>
@@ -44,15 +45,23 @@
     <div id="sections"></div>
   </div>
 
+  <section class="cat" id="gallery">
+    <div class="wrap">
+      <h2>Signature gallery</h2>
+      <p class="lead">Six invitation concepts, each built around a different mood. Tap one to ask about it.</p>
+      <div class="gallery" id="galleryGrid"></div>
+    </div>
+  </section>
+
   <section class="band" id="how">
     <div class="wrap">
       <h2>How it works</h2>
-      <p class="lead">From first message to guest-ready invitation, usually within a few days.</p>
+      <p class="lead">From first message to guest-ready invitation.</p>
       <ol class="steps">
-        <li class="rv"><b>1</b><h3>Choose a design</h3><p>Pick a favourite from the collections, or ask for something fully custom.</p></li>
-        <li class="rv"><b>2</b><h3>Share your details</h3><p>Send names, date, venue, music and photos to us on WhatsApp.</p></li>
-        <li class="rv"><b>3</b><h3>Review the draft</h3><p>We send a preview. You ask for changes until it feels right.</p></li>
-        <li class="rv"><b>4</b><h3>Send to guests</h3><p>Receive the final file and forward it to every guest in one tap.</p></li>
+        <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.500-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"/></svg><b>01</b><h3>Choose Your Design</h3><p>Pick a favourite from the collections, or ask for something custom.</p></li>
+        <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><b>02</b><h3>Share Your Details</h3><p>Send names, date, venue, music and photos on WhatsApp.</p></li>
+        <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg><b>03</b><h3>Preview Your Invitation</h3><p>We send a draft. You ask for changes until it feels right.</p></li>
+        <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg><b>04</b><h3>Receive Your Final Invitation</h3><p>Get the finished file and forward it to every guest in one tap.</p></li>
       </ol>
     </div>
   </section>
@@ -60,8 +69,28 @@
   <section class="cat" id="pricing">
     <div class="wrap">
       <h2>Pricing</h2>
-      <p class="lead">Starting prices. Final quotes depend on your design and the changes you need.</p>
+      <p class="lead">Starting prices. Your final quote is confirmed with you on WhatsApp.</p>
       <div class="plans" id="plans"></div>
+    </div>
+  </section>
+
+  <section class="cat alt" id="why">
+    <div class="wrap">
+      <h2>Why Carftora</h2>
+      <p class="lead">Every invitation is made for one celebration, and checked closely before it reaches you.</p>
+      <div class="whyGrid" id="whyGrid"></div>
+    </div>
+  </section>
+
+  <section class="cat" id="instagram">
+    <div class="wrap igWrap">
+      <div>
+        <h2>Follow Carftora</h2>
+        <p class="lead">See our latest invitation work on Instagram.</p>
+        <a class="btn" id="igBtn" target="_blank" rel="noopener" href="#instagram">Follow on Instagram</a>
+        <p class="demo-note dim">Portfolio preview: these are Carftora designs, not live Instagram posts.</p>
+      </div>
+      <div class="igGrid" id="igGrid"></div>
     </div>
   </section>
 
@@ -73,11 +102,12 @@
     </div>
   </section>
 
-  <section class="cat" id="contact">
+  <section class="cat alt" id="contact">
     <div class="wrap contact">
       <div>
         <h2>Tell us about your celebration</h2>
         <p class="lead">Fill in a few details and your message opens in WhatsApp, ready to send to our studio.</p>
+        <p class="waLine">WhatsApp: <b id="waNum"></b></p>
         <a class="btn" data-wa target="_blank" rel="noopener" href="#contact">Chat directly on WhatsApp</a>
       </div>
       <form id="enq" class="form">
@@ -95,10 +125,12 @@
   <div class="wrap foot-grid">
     <div><b class="flogo">CARFTORA</b><p>Digital Invitation Studio. Luxury invitations for life's biggest days.</p></div>
     <div id="footLinks"></div>
-    <div><a data-wa target="_blank" rel="noopener" href="#contact">Message us on WhatsApp</a><a href="#how">How it works</a><a href="#pricing">Pricing</a></div>
+    <div><a data-wa target="_blank" rel="noopener" href="#contact">Message us on WhatsApp</a><a id="igFoot" target="_blank" rel="noopener" href="#instagram">Instagram</a><a href="#how">How it works</a><a href="#pricing">Pricing</a></div>
   </div>
   <p class="copy">&copy; <span id="yr"></span> Carftora. All rights reserved.</p>
 </footer>
+
+<a class="fab" data-wa target="_blank" rel="noopener" href="#contact" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm5.200 14c-.2.600-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7-2.800-1.200-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 .9-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.400 0 .5l-.4.600-.4.400c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.4.100.6-.1l.8-1c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.100.100.100.700-.1 1.300z"/></svg><span>WhatsApp</span></a>
 
 <dialog id="modal" aria-labelledby="mTitle">
   <div class="mgrid">
@@ -109,7 +141,7 @@
       <p class="fmt" id="mFmt"></p>
       <p id="mDesc"></p>
       <p class="price" id="mPrice"></p>
-      <a class="btn" id="mWa" target="_blank" rel="noopener" href="#contact">Enquire on WhatsApp</a>
+      <a class="btn" id="mWa" target="_blank" rel="noopener" href="#contact">Customize This Design</a>
     </div>
   </div>
 </dialog>
