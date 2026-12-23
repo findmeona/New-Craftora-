@@ -2,7 +2,7 @@
 
 /* ============ EDIT THESE ============ */
 const CONFIG = {
-  whatsapp: "919999999999", // country code + number, digits only (e.g. 919876543210)
+  whatsapp: "7405105606", // country code + number, digits only (e.g. 919876543210)
   instagram: "https://www.instagram.com/carftora/", // change to your real profile link
   currency: "\u20B9",
   brand: "Carftora"
@@ -46,6 +46,8 @@ const PRODUCTS = [
   { id: "GC-02", cat: "greeting-cards", tone: 2, title: "Anniversary Card", kind: "Image", format: "Single card for WhatsApp", price: 149, desc: "A warm anniversary card with your photograph and words." }
 ];
 
+/* GALLERY: add your own by copying a line. Photo = images/gallery/<slug>.jpg
+   Optional video: add  video: "<filename>.mp4"  (file goes in images/gallery/). Keep videos small (under 10 MB). */
 const GALLERY = [
   { slug: "royal-heritage", title: "Royal Heritage", text: "Palace arches, gold and deep burgundy." },
   { slug: "enchanted-garden", title: "Enchanted Garden", text: "Lush florals and soft evening light." },
@@ -98,12 +100,15 @@ function render() {
   $("#sections").innerHTML = CATEGORIES.map((c, i) =>
     '<section class="cat' + (i % 2 ? " alt" : "") + '" id="' + c.id + '"><div class="wrap"><h2>' + c.title + '</h2><p class="lead">' + c.blurb + '</p><div class="grid">' +
     PRODUCTS.filter(p => p.cat === c.id).map(card).join("") + "</div></div></section>").join("");
-  $("#galleryGrid").innerHTML = GALLERY.map((g, i) =>
-    '<a class="g rv t' + (i % 4 + 1) + '" target="_blank" rel="noopener" href="' + wa("Hi " + CONFIG.brand + ", I love the " + g.title + " concept. Can you design something like it for me?") + '">' +
-    img("images/gallery/" + g.slug + ".jpg", g.title + " invitation concept") + "<span><b>" + g.title + "</b>" + g.text + "</span></a>").join("");
+  $("#galleryGrid").innerHTML = GALLERY.map((g, i) => {
+    const pic = "images/gallery/" + g.slug + ".jpg";
+    const vid = g.video ? '<video src="images/gallery/' + g.video + '" poster="' + pic + '" muted loop playsinline preload="none" onerror="this.remove()"></video>' : "";
+    return '<a class="g rv t' + (i % 4 + 1) + '" target="_blank" rel="noopener" href="' + wa("Hi " + CONFIG.brand + ", I love the " + g.title + " concept. Can you design something like it for me?") + '">' +
+      img(pic, g.title + " invitation concept") + vid + "<span><b>" + g.title + "</b>" + g.text + "</span></a>";
+  }).join("");
   $("#whyGrid").innerHTML = WHY.map((w, i) =>
     '<article class="w rv t' + (i % 4 + 1) + '">' + img("images/why/" + w.slug + ".jpg", w.title) + "<div><h3>" + w.title + "</h3><p>" + w.text + "</p></div></article>").join("");
-  $("#igGrid").innerHTML = GALLERY.map((g, i) =>
+  $("#igGrid").innerHTML = GALLERY.slice(0, 6).map((g, i) =>
     '<a class="ig t' + (i % 4 + 1) + '" target="_blank" rel="noopener" href="' + CONFIG.instagram + '" aria-label="Open Carftora on Instagram">' + img("images/gallery/" + g.slug + ".jpg", g.title) + "</a>").join("");
   $("#plans").innerHTML = PLANS.map(p =>
     '<div class="plan rv' + (p.hot ? " hot" : "") + '"><h3>' + p.name + "</h3><p>" + p.note + '</p><p class="price">Starting at ' + money(p.price) + "</p><ul>" +
@@ -163,9 +168,11 @@ function bind() {
     if (!window.open(url, "_blank", "noopener")) window.location.href = url;
   });
 
+  $$("h2,.lead,.waLine,.form").forEach(el => el.classList.add("rv"));
   const rv = $$(".rv");
+  rv.forEach(el => el.style.setProperty("--d", (Array.from(el.parentNode.children).indexOf(el) % 4) * 0.1 + "s"));
   if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: .12 });
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); setTimeout(() => en.target.style.removeProperty("--d"), 1600); } }), { threshold: .12 });
     rv.forEach(el => io.observe(el));
     const pills = $$("#pills a");
     const so = new IntersectionObserver(es => es.forEach(en => {
@@ -177,5 +184,34 @@ function bind() {
   }
 }
 
+function dust() {
+  const cv = $("#dust"), cx = cv.getContext("2d");
+  if (!cx || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { cv.remove(); return; }
+  let w, h, ps = [];
+  const size = () => {
+    w = cv.width = innerWidth; h = cv.height = innerHeight;
+    ps = Array.from({ length: w < 700 ? 22 : 42 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.8 + .6, v: Math.random() * .35 + .12, a: Math.random() * 6.28 }));
+  };
+  size(); window.addEventListener("resize", size);
+  (function tick() {
+    cx.clearRect(0, 0, w, h);
+    if (!document.hidden) ps.forEach(p => {
+      p.y -= p.v; p.a += .02; p.x += Math.sin(p.a) * .3;
+      if (p.y < -5) { p.y = h + 5; p.x = Math.random() * w; }
+      cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.28);
+      cx.fillStyle = "rgba(197,164,109," + (.35 + .35 * Math.sin(p.a * 2)) + ")"; cx.fill();
+    });
+    requestAnimationFrame(tick);
+  })();
+}
+
+function videos() {
+  if (!("IntersectionObserver" in window)) return;
+  const vo = new IntersectionObserver(es => es.forEach(en => { en.isIntersecting ? en.target.play().catch(() => {}) : en.target.pause(); }), { threshold: .5 });
+  $$(".g video").forEach(v => vo.observe(v));
+}
+
 render();
 bind();
+dust();
+videos();
