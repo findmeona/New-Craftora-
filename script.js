@@ -3,41 +3,70 @@
 /* ============ EDIT THESE ============ */
 const CONFIG = {
   whatsapp: "919999999999", // country code + number, digits only (e.g. 919876543210)
+  instagram: "https://www.instagram.com/carftora/", // change to your real profile link
   currency: "\u20B9",
   brand: "Carftora"
 };
 
+/* PHOTO FOLDERS (replace files any time, keep the names):
+   images/hero/hero-wedding.jpg   (hero, used in style.css, about 1920x1080)
+   images/products/<id>.jpg       (e.g. rw-01.jpg, lowercase, about 800x1000)
+   images/gallery/<slug>.jpg      (royal-heritage, enchanted-garden, modern-elegance, palace-romance, pastel-dreams, cinematic-love-story)
+   images/why/<slug>.jpg          (personalised, storytelling, mobile-friendly, easy-sharing, attention-to-detail)
+   Missing photos show a plain branded placeholder, so nothing looks broken. */
+
 const CATEGORIES = [
-  { id: "wedding-videos", label: "Wedding Videos", title: "Wedding invitation videos", blurb: "Cinematic motion invitations with music, names and venue details, made for WhatsApp and Instagram." },
-  { id: "wedding-pdf", label: "Wedding PDF", title: "Wedding PDF invitations", blurb: "Elegant multi-page PDFs that open beautifully on any phone and print cleanly too." },
-  { id: "birthday", label: "Birthday", title: "Birthday invitations", blurb: "Milestone birthdays and first birthdays, styled with warmth and polish." },
+  { id: "royal-wedding", label: "Royal Wedding", title: "Royal wedding invitations", blurb: "Palace-inspired designs with gold detailing, made for grand celebrations." },
+  { id: "wedding-videos", label: "Wedding Videos", title: "Cinematic wedding videos", blurb: "Motion invitations with music, names and venue details, made for WhatsApp and Instagram." },
+  { id: "wedding-pdf", label: "PDF Cards", title: "Elegant wedding PDF cards", blurb: "Multi-page PDF invitations that open cleanly on any phone." },
   { id: "engagement", label: "Engagement", title: "Engagement invitations", blurb: "Announce the ring ceremony with designs as memorable as the day." },
+  { id: "birthday", label: "Birthday", title: "Birthday invitations", blurb: "Milestone and first birthdays, styled with warmth and polish." },
   { id: "baby-shower", label: "Baby Shower", title: "Baby shower invitations", blurb: "Soft, joyful designs to welcome the little one." },
-  { id: "save-the-date", label: "Save the Date", title: "Save the date collection", blurb: "A graceful first note so your guests keep your date free." }
+  { id: "save-the-date", label: "Save the Date", title: "Save the date", blurb: "A graceful first note so your guests keep your date free." },
+  { id: "greeting-cards", label: "Greetings", title: "Digital greeting cards", blurb: "Festival, anniversary and thank-you cards to share in seconds." }
 ];
 
-// Image paths are relative to your repo. If a file is missing, a branded placeholder shows instead.
+/* kind: Image, PDF or Video. price is the starting price. Photo = images/products/<id lowercase>.jpg */
 const PRODUCTS = [
-  { id: "WV-01", cat: "wedding-videos", tone: 1, title: "Royal Burgundy Reveal", format: "Video, 40 sec, MP4", price: 4999, img: "images/wv-01.jpg", desc: "A velvet curtain opens on your names, with gold script, music and a venue map." },
-  { id: "WV-02", cat: "wedding-videos", tone: 2, title: "Champagne Evening", format: "Video, 35 sec, MP4", price: 4499, img: "images/wv-02.jpg", desc: "Soft champagne tones and slow floral motion over your couple photo." },
-  { id: "WV-03", cat: "wedding-videos", tone: 3, title: "Palace Gates", format: "Video, 45 sec, MP4", price: 5499, img: "images/wv-03.jpg", desc: "Ornate gates swing open to reveal the full wedding schedule." },
-  { id: "WP-01", cat: "wedding-pdf", tone: 4, title: "Ivory Monogram", format: "PDF, 4 pages", price: 1999, img: "images/wp-01.jpg", desc: "Your monogram on ivory paper, with pages for events, venue and RSVP." },
-  { id: "WP-02", cat: "wedding-pdf", tone: 1, title: "Burgundy Floral", format: "PDF, 5 pages", price: 2299, img: "images/wp-02.jpg", desc: "Hand-drawn florals framing a clear, easy-to-read ceremony programme." },
-  { id: "WP-03", cat: "wedding-pdf", tone: 2, title: "Gilded Arch", format: "PDF, 4 pages", price: 2199, img: "images/wp-03.jpg", desc: "A gold arch design with a tappable map link and WhatsApp RSVP." },
-  { id: "BD-01", cat: "birthday", tone: 3, title: "Golden Milestone", format: "Video or PDF", price: 1299, img: "images/bd-01.jpg", desc: "A sparkling design for 30th, 50th and every birthday that deserves a toast." },
-  { id: "BD-02", cat: "birthday", tone: 4, title: "First Birthday Blush", format: "Video or PDF", price: 1199, img: "images/bd-02.jpg", desc: "Gentle blush tones and a photo of your little one front and centre." },
-  { id: "EN-01", cat: "engagement", tone: 1, title: "Ring Ceremony", format: "Video, 30 sec, MP4", price: 2999, img: "images/en-01.jpg", desc: "A glimmering ring reveal followed by your names and ceremony details." },
-  { id: "EN-02", cat: "engagement", tone: 4, title: "Blush & Gold Betrothal", format: "PDF, 2 pages", price: 1499, img: "images/en-02.jpg", desc: "Elegant two-page PDF with a photo, date, venue and dress-code note." },
-  { id: "BS-01", cat: "baby-shower", tone: 4, title: "Little Blossom", format: "Video or PDF", price: 1299, img: "images/bs-01.jpg", desc: "Delicate blossoms and soft pastels for a gentle welcome." },
-  { id: "BS-02", cat: "baby-shower", tone: 2, title: "Golden Star", format: "Video or PDF", price: 1299, img: "images/bs-02.jpg", desc: "A twinkling gold-star theme that works for a boy, a girl or a surprise." },
-  { id: "SD-01", cat: "save-the-date", tone: 3, title: "Mark the Calendar", format: "Video, 15 sec, MP4", price: 1799, img: "images/sd-01.jpg", desc: "A short animated calendar page that lands on your wedding date." },
-  { id: "SD-02", cat: "save-the-date", tone: 1, title: "Photo Save the Date", format: "Image + PDF", price: 999, img: "images/sd-02.jpg", desc: "A single refined card built around your favourite couple photograph." }
+  { id: "RW-01", cat: "royal-wedding", tone: 1, title: "Palace Courtyard", kind: "Image", format: "Single card for WhatsApp", price: 499, desc: "Gold arches and deep burgundy, inspired by palace courtyards." },
+  { id: "RW-02", cat: "royal-wedding", tone: 2, title: "Maharani Heritage", kind: "PDF", format: "4-page PDF", price: 499, desc: "Classic Indian motifs with pages for events, venue and family names." },
+  { id: "WV-01", cat: "wedding-videos", tone: 3, title: "Gates of Love", kind: "Video", format: "30 to 45 sec, MP4", price: 999, desc: "Palace gates open to reveal your names, date and venue with music." },
+  { id: "WV-02", cat: "wedding-videos", tone: 1, title: "Our Love Story", kind: "Video", format: "30 to 45 sec, MP4", price: 999, desc: "Your couple photographs set to music with elegant title cards." },
+  { id: "WP-01", cat: "wedding-pdf", tone: 4, title: "Ivory Monogram", kind: "PDF", format: "4-page PDF", price: 499, desc: "Your monogram on ivory, with pages for events, venue and a map link." },
+  { id: "WP-02", cat: "wedding-pdf", tone: 2, title: "Floral Blessings", kind: "PDF", format: "5-page PDF", price: 499, desc: "Hand-arranged florals framing a clear ceremony programme." },
+  { id: "EN-01", cat: "engagement", tone: 3, title: "Ring Ceremony", kind: "Image", format: "Single card for WhatsApp", price: 499, desc: "A refined card announcing your ring ceremony with all the details." },
+  { id: "EN-02", cat: "engagement", tone: 4, title: "Blush and Gold Betrothal", kind: "PDF", format: "2-page PDF", price: 499, desc: "Two pages with your photograph, date, venue and dress code." },
+  { id: "BD-01", cat: "birthday", tone: 2, title: "Golden Milestone", kind: "Image", format: "Single card for WhatsApp", price: 149, desc: "A celebratory design for milestone birthdays." },
+  { id: "BD-02", cat: "birthday", tone: 4, title: "First Birthday Blush", kind: "Image", format: "Single card for WhatsApp", price: 149, desc: "Gentle blush tones with your little one's photograph." },
+  { id: "BS-01", cat: "baby-shower", tone: 4, title: "Little Blossom", kind: "Image", format: "Single card for WhatsApp", price: 149, desc: "Delicate blossoms and soft pastels for a gentle welcome." },
+  { id: "BS-02", cat: "baby-shower", tone: 2, title: "Golden Star", kind: "Image", format: "Single card for WhatsApp", price: 149, desc: "A twinkling gold-star theme for a boy, a girl or a surprise." },
+  { id: "SD-01", cat: "save-the-date", tone: 3, title: "Mark the Calendar", kind: "Video", format: "10 to 15 sec, MP4", price: 999, desc: "A short animated calendar page that lands on your wedding date." },
+  { id: "SD-02", cat: "save-the-date", tone: 1, title: "Photo Save the Date", kind: "Image", format: "Single card for WhatsApp", price: 149, desc: "One refined card built around your favourite couple photograph." },
+  { id: "GC-01", cat: "greeting-cards", tone: 4, title: "Festive Wishes", kind: "Image", format: "Single card for WhatsApp", price: 149, desc: "Festival greetings with your family name and message." },
+  { id: "GC-02", cat: "greeting-cards", tone: 2, title: "Anniversary Card", kind: "Image", format: "Single card for WhatsApp", price: 149, desc: "A warm anniversary card with your photograph and words." }
+];
+
+const GALLERY = [
+  { slug: "royal-heritage", title: "Royal Heritage", text: "Palace arches, gold and deep burgundy." },
+  { slug: "enchanted-garden", title: "Enchanted Garden", text: "Lush florals and soft evening light." },
+  { slug: "modern-elegance", title: "Modern Elegance", text: "Clean lines and quiet luxury." },
+  { slug: "palace-romance", title: "Palace Romance", text: "Grand venues and timeless portraits." },
+  { slug: "pastel-dreams", title: "Pastel Dreams", text: "Soft blush, sage and champagne." },
+  { slug: "cinematic-love-story", title: "Cinematic Love Story", text: "Film-style motion for your story." }
+];
+
+const WHY = [
+  { slug: "personalised", title: "Personalised designs", text: "Your names, colours and wording, never a swapped template." },
+  { slug: "storytelling", title: "Elegant visual storytelling", text: "Layouts that unfold your celebration page by page." },
+  { slug: "mobile-friendly", title: "Mobile-friendly invitations", text: "Made to look right on every phone screen." },
+  { slug: "easy-sharing", title: "Easy sharing", text: "One file that forwards to every guest on WhatsApp." },
+  { slug: "attention-to-detail", title: "Attention to detail", text: "Spelling, spacing and dates checked before you see them." }
 ];
 
 const PLANS = [
-  { name: "Essential", price: 999, note: "Simple, beautiful, fast", items: ["Save the date or single-page card", "1 round of changes", "Delivered as image and PDF"] },
-  { name: "Signature", price: 2999, note: "Our most chosen", hot: true, items: ["PDF invitation or short video", "3 rounds of changes", "Your music, photos and map link", "Priority delivery"] },
-  { name: "Bespoke", price: 5499, note: "Fully custom wedding video", items: ["Custom wedding video", "Unlimited design consultation", "Multiple languages", "Matching save the date included"] }
+  { name: "Basic", price: 149, note: "A single designed card", items: ["Image invitation with your names, date and venue", "Delivered as an image for WhatsApp", "One round of text changes"] },
+  { name: "Premium", price: 499, note: "Our most chosen", hot: true, items: ["Multi-page PDF or detailed image invitation", "Venue map link included", "Two rounds of changes"] },
+  { name: "Luxury", price: 999, note: "A short cinematic video", items: ["Video invitation with music of your choice", "Your photographs included", "Three rounds of changes"] }
 ];
 
 const QUOTES = [
@@ -49,65 +78,75 @@ const QUOTES = [
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-const wa = text => "https://wa.me/" + CONFIG.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(text);
+const digits = () => CONFIG.whatsapp.replace(/\D/g, "");
+const wa = text => "https://wa.me/" + digits() + "?text=" + encodeURIComponent(text);
 const money = n => CONFIG.currency + n.toLocaleString("en-IN");
 const img = (p, alt) => '<img src="' + p + '" alt="' + alt + '" loading="lazy" decoding="async" onerror="this.remove()">';
+const pimg = p => "images/products/" + p.id.toLowerCase() + ".jpg";
+const enquiry = p => "Hi " + CONFIG.brand + ", I'd like to customize \"" + p.title + "\" (" + p.id + ", " + p.kind + ", from " + money(p.price) + ").";
 
-/* Product card */
 function card(p) {
-  const msg = "Hi " + CONFIG.brand + ", I'd like to enquire about \"" + p.title + "\" (" + p.id + ").";
-  return '<article class="card rv' + (p.cat === "wedding-videos" ? " video" : "") + '">' +
-    '<div class="media t' + p.tone + '" data-id="' + p.id + '" role="button" tabindex="0" aria-label="Preview ' + p.title + '">' + img(p.img, p.title + " invitation preview") + "</div>" +
-    '<div class="body"><span class="fmt">' + p.format + "</span><h3>" + p.title + '</h3><p class="price">From ' + money(p.price) + "</p>" +
-    '<div class="row"><button class="btn ghost" type="button" data-id="' + p.id + '">Preview</button>' +
-    '<a class="btn" target="_blank" rel="noopener" href="' + wa(msg) + '">Enquire</a></div></div></article>';
+  return '<article class="card rv' + (p.kind === "Video" ? " video" : "") + '">' +
+    '<div class="media t' + p.tone + '" data-id="' + p.id + '" role="button" tabindex="0" aria-label="View design ' + p.title + '">' + img(pimg(p), p.title + " invitation preview") + "</div>" +
+    '<div class="body"><span class="fmt">' + p.kind + ", " + p.format + "</span><h3>" + p.title + "</h3><p>" + p.desc + '</p><p class="price">From ' + money(p.price) + "</p>" +
+    '<div class="row"><button class="btn ghost" type="button" data-id="' + p.id + '">View Design</button>' +
+    '<a class="btn" target="_blank" rel="noopener" href="' + wa(enquiry(p)) + '">WhatsApp</a></div></div></article>';
 }
 
-/* Render page content from data */
 function render() {
   $("#pills").innerHTML = CATEGORIES.map(c => '<a href="#' + c.id + '">' + c.label + "</a>").join("");
-  $("#sections").innerHTML = CATEGORIES.map(c =>
-    '<section class="cat" id="' + c.id + '"><div class="wrap"><h2>' + c.title + '</h2><p class="lead">' + c.blurb + '</p><div class="grid">' +
+  $("#sections").innerHTML = CATEGORIES.map((c, i) =>
+    '<section class="cat' + (i % 2 ? " alt" : "") + '" id="' + c.id + '"><div class="wrap"><h2>' + c.title + '</h2><p class="lead">' + c.blurb + '</p><div class="grid">' +
     PRODUCTS.filter(p => p.cat === c.id).map(card).join("") + "</div></div></section>").join("");
+  $("#galleryGrid").innerHTML = GALLERY.map((g, i) =>
+    '<a class="g rv t' + (i % 4 + 1) + '" target="_blank" rel="noopener" href="' + wa("Hi " + CONFIG.brand + ", I love the " + g.title + " concept. Can you design something like it for me?") + '">' +
+    img("images/gallery/" + g.slug + ".jpg", g.title + " invitation concept") + "<span><b>" + g.title + "</b>" + g.text + "</span></a>").join("");
+  $("#whyGrid").innerHTML = WHY.map((w, i) =>
+    '<article class="w rv t' + (i % 4 + 1) + '">' + img("images/why/" + w.slug + ".jpg", w.title) + "<div><h3>" + w.title + "</h3><p>" + w.text + "</p></div></article>").join("");
+  $("#igGrid").innerHTML = GALLERY.map((g, i) =>
+    '<a class="ig t' + (i % 4 + 1) + '" target="_blank" rel="noopener" href="' + CONFIG.instagram + '" aria-label="Open Carftora on Instagram">' + img("images/gallery/" + g.slug + ".jpg", g.title) + "</a>").join("");
   $("#plans").innerHTML = PLANS.map(p =>
-    '<div class="plan rv' + (p.hot ? " hot" : "") + '"><h3>' + p.name + "</h3><p>" + p.note + '</p><p class="price">From ' + money(p.price) + "</p><ul>" +
+    '<div class="plan rv' + (p.hot ? " hot" : "") + '"><h3>' + p.name + "</h3><p>" + p.note + '</p><p class="price">Starting at ' + money(p.price) + "</p><ul>" +
     p.items.map(i => "<li>" + i + "</li>").join("") + '</ul><a class="btn" target="_blank" rel="noopener" href="' +
-    wa("Hi " + CONFIG.brand + ", I'd like to know more about the " + p.name + " plan.") + '">Enquire about ' + p.name + "</a></div>").join("");
+    wa("Hi " + CONFIG.brand + ", I'd like to know more about the " + p.name + " package.") + '">Enquire about ' + p.name + "</a></div>").join("");
   $("#quotes").innerHTML = QUOTES.map(q => '<blockquote class="quote rv"><p>&ldquo;' + q.text + "&rdquo;</p><footer>" + q.who + "<em>Demo</em></footer></blockquote>").join("");
-  $("#typeSel").innerHTML = CATEGORIES.map(c => "<option>" + c.label + "</option>").join("") + "<option>Custom design</option>";
+  $("#typeSel").innerHTML = CATEGORIES.map(c => "<option>" + c.title + "</option>").join("") + "<option>Custom design</option>";
   $("#footLinks").innerHTML = CATEGORIES.map(c => '<a href="#' + c.id + '">' + c.label + "</a>").join("");
   $$("[data-wa]").forEach(a => { a.href = wa("Hi " + CONFIG.brand + ", I'd like to enquire about a digital invitation."); });
+  $("#igBtn").href = CONFIG.instagram;
+  $("#igFoot").href = CONFIG.instagram;
+  $("#waNum").textContent = "+" + digits();
   $("#yr").textContent = new Date().getFullYear();
 }
 
-/* Preview dialog */
 const dlg = $("#modal");
 function openPreview(id) {
   const p = PRODUCTS.find(x => x.id === id);
   if (!p) return;
   $("#mTitle").textContent = p.title;
-  $("#mFmt").textContent = p.format;
+  $("#mFmt").textContent = p.kind + " invitation, " + p.format;
   $("#mDesc").textContent = p.desc;
-  $("#mPrice").textContent = "From " + money(p.price);
+  $("#mPrice").textContent = "Starting at " + money(p.price);
   $("#mMedia").className = "mmedia t" + p.tone;
-  $("#mMedia").innerHTML = img(p.img, p.title + " invitation preview");
-  $("#mWa").href = wa("Hi " + CONFIG.brand + ", I'd like to enquire about \"" + p.title + "\" (" + p.id + ").");
+  $("#mMedia").innerHTML = img(pimg(p), p.title + " invitation preview");
+  $("#mWa").href = wa(enquiry(p));
   if (dlg.showModal) dlg.showModal(); else window.open($("#mWa").href, "_blank");
 }
 
 function bind() {
   const nav = $(".nav"), burger = $(".burger"), menu = $("#menu");
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const setMenu = open => { menu.classList.toggle("open", open); burger.setAttribute("aria-expanded", open); burger.setAttribute("aria-label", open ? "Close menu" : "Open menu"); };
   burger.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
   $$("#menu a").forEach(a => a.addEventListener("click", () => setMenu(false)));
   document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
-  const onScroll = () => nav.classList.toggle("solid", window.scrollY > 40);
+  const onScroll = () => {
+    nav.classList.toggle("solid", window.scrollY > 40);
+    if (!still && window.scrollY < window.innerHeight) document.documentElement.style.setProperty("--py", (window.scrollY * 0.18) + "px");
+  };
   onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
 
-  document.addEventListener("click", e => {
-    const t = e.target.closest("[data-id]");
-    if (t) openPreview(t.dataset.id);
-  });
+  document.addEventListener("click", e => { const t = e.target.closest("[data-id]"); if (t) openPreview(t.dataset.id); });
   document.addEventListener("keydown", e => {
     if ((e.key === "Enter" || e.key === " ") && e.target.matches(".media[data-id]")) { e.preventDefault(); openPreview(e.target.dataset.id); }
   });
@@ -124,7 +163,6 @@ function bind() {
     if (!window.open(url, "_blank", "noopener")) window.location.href = url;
   });
 
-  /* Reveal on scroll and active category pill */
   const rv = $$(".rv");
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: .12 });
