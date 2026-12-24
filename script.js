@@ -2,7 +2,7 @@
 
 /* ============ EDIT THESE ============ */
 const CONFIG = {
-  whatsapp: "7405105606", // country code + number, digits only (e.g. 919876543210)
+  whatsapp: "919999999999", // country code + number, digits only (e.g. 919876543210)
   instagram: "https://www.instagram.com/carftora/", // change to your real profile link
   currency: "\u20B9",
   brand: "Carftora"
@@ -103,7 +103,7 @@ function render() {
     PRODUCTS.filter(p => p.cat === c.id).map(card).join("") + "</div></div></section>").join("");
   $("#galleryGrid").innerHTML = GALLERY.map((g, i) => {
     const pic = "images/gallery/" + g.slug + ".jpg";
-    const vid = g.video === false ? "" : '<video src="images/gallery/' + (g.video || g.slug + ".mp4") + '" poster="' + pic + '" muted loop playsinline preload="none" onerror="this.remove()"></video>';
+    const vid = g.video === false ? "" : '<video src="images/gallery/' + (g.video || g.slug + ".mp4") + '" poster="' + pic + '" muted loop playsinline preload="none"></video>';
     return '<a class="g rv t' + (i % 4 + 1) + '" target="_blank" rel="noopener" href="' + wa("Hi " + CONFIG.brand + ", I love the " + g.title + " concept. Can you design something like it for me?") + '">' +
       img(pic, g.title + " invitation concept") + vid + "<span><b>" + g.title + "</b>" + g.text + "</span></a>";
   }).join("");
@@ -212,6 +212,14 @@ function videos() {
   $$(".g video").forEach(v => {
     v.muted = true;
     v.addEventListener("playing", () => v.parentNode.classList.add("vid"));
+    v.addEventListener("error", () => {
+      if (location.search.indexOf("debug") < 0) { v.remove(); return; }
+      const src = v.getAttribute("src");
+      const note = m => v.parentNode.insertAdjacentHTML("beforeend", '<em class="dbg">' + m + "</em>");
+      fetch(src, { method: "HEAD" })
+        .then(r => note(r.ok ? "Video file found (" + src + ") but this browser cannot play it. Convert it to MP4 H.264 with AAC audio." : "Video file not found (" + r.status + "): " + src))
+        .catch(() => note("Could not check " + src));
+    });
     vo.observe(v);
   });
 }
