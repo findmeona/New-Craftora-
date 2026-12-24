@@ -47,9 +47,10 @@ const PRODUCTS = [
 ];
 
 /* GALLERY: add your own by copying a line. Photo = images/gallery/<slug>.jpg
-   Optional video: add  video: "<filename>.mp4"  (file goes in images/gallery/). Keep videos small (under 10 MB). */
+   Video: just upload images/gallery/<slug>.mp4 (same name as the photo). No code change needed.
+   Use a different video name with  video: "name.mp4"  or turn video off with  video: false.  Keep videos under 10 MB. */
 const GALLERY = [
-  { slug: "royal-heritage", title: "Royal Heritage", text: "Palace arches, gold and deep burgundy.video: "1.mp4" },
+  { slug: "royal-heritage", title: "Royal Heritage", text: "Palace arches, gold and deep burgundy." },
   { slug: "enchanted-garden", title: "Enchanted Garden", text: "Lush florals and soft evening light." },
   { slug: "modern-elegance", title: "Modern Elegance", text: "Clean lines and quiet luxury." },
   { slug: "palace-romance", title: "Palace Romance", text: "Grand venues and timeless portraits." },
@@ -102,7 +103,7 @@ function render() {
     PRODUCTS.filter(p => p.cat === c.id).map(card).join("") + "</div></div></section>").join("");
   $("#galleryGrid").innerHTML = GALLERY.map((g, i) => {
     const pic = "images/gallery/" + g.slug + ".jpg";
-    const vid = g.video ? '<video src="images/gallery/' + g.video + '" poster="' + pic + '" muted loop playsinline preload="none" onerror="this.remove()"></video>' : "";
+    const vid = g.video === false ? "" : '<video src="images/gallery/' + (g.video || g.slug + ".mp4") + '" poster="' + pic + '" muted loop playsinline preload="none" onerror="this.remove()"></video>';
     return '<a class="g rv t' + (i % 4 + 1) + '" target="_blank" rel="noopener" href="' + wa("Hi " + CONFIG.brand + ", I love the " + g.title + " concept. Can you design something like it for me?") + '">' +
       img(pic, g.title + " invitation concept") + vid + "<span><b>" + g.title + "</b>" + g.text + "</span></a>";
   }).join("");
@@ -207,8 +208,12 @@ function dust() {
 
 function videos() {
   if (!("IntersectionObserver" in window)) return;
-  const vo = new IntersectionObserver(es => es.forEach(en => { en.isIntersecting ? en.target.play().catch(() => {}) : en.target.pause(); }), { threshold: .5 });
-  $$(".g video").forEach(v => vo.observe(v));
+  const vo = new IntersectionObserver(es => es.forEach(en => { en.isIntersecting ? en.target.play().catch(() => {}) : en.target.pause(); }), { threshold: .4 });
+  $$(".g video").forEach(v => {
+    v.muted = true;
+    v.addEventListener("playing", () => v.parentNode.classList.add("vid"));
+    vo.observe(v);
+  });
 }
 
 render();
