@@ -211,3 +211,4 @@ h2.in::after{transform:none}
 .g video{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover}
 @media(prefers-reduced-motion:reduce){.bg-live,.bg-live::before,.fab,.plan.hot{animation:none!important}}
 .g.vid::before{content:"Video";position:absolute;z-index:3;top:10px;left:10px;padding:.15rem .7rem;border-radius:99px;background:rgba(255,249,240,.92);color:var(--burg);font-size:.75rem}
+.dbg{position:absolute;z-index:4;left:8px;right:8px;top:8px;padding:.5rem .7rem;border-radius:6px;background:#fff;color:#a00;font:normal 600 .75rem/1.3 var(--sans)}
