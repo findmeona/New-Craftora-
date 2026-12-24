@@ -49,7 +49,7 @@ const PRODUCTS = [
 /* GALLERY: add your own by copying a line. Photo = images/gallery/<slug>.jpg
    Optional video: add  video: "<filename>.mp4"  (file goes in images/gallery/). Keep videos small (under 10 MB). */
 const GALLERY = [
-  { slug: "royal-heritage", title: "Royal Heritage", text: "Palace arches, gold and deep burgundy.video: "Purple and White Traditional Floral Indian Wedding Invitation Mobile Video_20261223_125922_0000.mp4" },
+  { slug: "royal-heritage", title: "Royal Heritage", text: "Palace arches, gold and deep burgundy.video: "1.mp4" },
   { slug: "enchanted-garden", title: "Enchanted Garden", text: "Lush florals and soft evening light." },
   { slug: "modern-elegance", title: "Modern Elegance", text: "Clean lines and quiet luxury." },
   { slug: "palace-romance", title: "Palace Romance", text: "Grand venues and timeless portraits." },
