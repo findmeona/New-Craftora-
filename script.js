@@ -2,7 +2,7 @@
 
 /* ============ EDIT THESE ============ */
 const CONFIG = {
-  whatsapp: "7405105606", // country code + number, digits only (e.g. 919876543210)
+  whatsapp: "919999999999", // country code + number, digits only (e.g. 919876543210)
   instagram: "https://www.instagram.com/carftora/", // change to your real profile link
   currency: "\u20B9",
   brand: "Carftora"
