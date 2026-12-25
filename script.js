@@ -2,7 +2,7 @@
 
 /* ============ EDIT THESE ============ */
 const CONFIG = {
-  whatsapp: "919999999999", // country code + number, digits only (e.g. 919876543210)
+  whatsapp: "7405105606", // country code + number, digits only (e.g. 919876543210)
   instagram: "https://www.instagram.com/carftora/", // change to your real profile link
   currency: "\u20B9",
   brand: "Carftora"
@@ -13,7 +13,9 @@ const CONFIG = {
    images/products/<id>.jpg       (e.g. rw-01.jpg, lowercase, about 800x1000)
    images/gallery/<slug>.jpg      (royal-heritage, enchanted-garden, modern-elegance, palace-romance, pastel-dreams, cinematic-love-story)
    images/why/<slug>.jpg          (personalised, storytelling, mobile-friendly, easy-sharing, attention-to-detail)
-   Missing photos show a plain branded placeholder, so nothing looks broken. */
+   Missing photos show a plain branded placeholder, so nothing looks broken.
+   VIDEOS: any photo above can have a video. Upload the same name with .mp4 (hero-wedding.mp4, rw-01.mp4,
+   royal-heritage.mp4, personalised.mp4). It plays automatically. MP4 H.264, under 10 MB each. */
 
 const CATEGORIES = [
   { id: "royal-wedding", label: "Royal Wedding", title: "Royal wedding invitations", blurb: "Palace-inspired designs with gold detailing, made for grand celebrations." },
@@ -48,7 +50,7 @@ const PRODUCTS = [
 
 /* GALLERY: add your own by copying a line. Photo = images/gallery/<slug>.jpg
    Video: just upload images/gallery/<slug>.mp4 (same name as the photo). No code change needed.
-   Use a different video name with  video: "name.mp4"  or turn video off with  video: false.  Keep videos under 10 MB. */
+   Keep videos under 10 MB. */
 const GALLERY = [
   { slug: "royal-heritage", title: "Royal Heritage", text: "Palace arches, gold and deep burgundy." },
   { slug: "enchanted-garden", title: "Enchanted Garden", text: "Lush florals and soft evening light." },
@@ -85,12 +87,13 @@ const digits = () => CONFIG.whatsapp.replace(/\D/g, "");
 const wa = text => "https://wa.me/" + digits() + "?text=" + encodeURIComponent(text);
 const money = n => CONFIG.currency + n.toLocaleString("en-IN");
 const img = (p, alt) => '<img src="' + p + '" alt="' + alt + '" loading="lazy" decoding="async" onerror="this.remove()">';
-const pimg = p => "images/products/" + p.id.toLowerCase() + ".jpg";
+const media = (base, alt) => img(base + ".jpg", alt) + '<video data-v src="' + base + '.mp4" poster="' + base + '.jpg" muted loop playsinline preload="none"></video>';
+const pbase = p => "images/products/" + p.id.toLowerCase();
 const enquiry = p => "Hi " + CONFIG.brand + ", I'd like to customize \"" + p.title + "\" (" + p.id + ", " + p.kind + ", from " + money(p.price) + ").";
 
 function card(p) {
   return '<article class="card rv' + (p.kind === "Video" ? " video" : "") + '">' +
-    '<div class="media t' + p.tone + '" data-id="' + p.id + '" role="button" tabindex="0" aria-label="View design ' + p.title + '">' + img(pimg(p), p.title + " invitation preview") + "</div>" +
+    '<div class="media t' + p.tone + '" data-id="' + p.id + '" role="button" tabindex="0" aria-label="View design ' + p.title + '">' + media(pbase(p), p.title + " invitation preview") + "</div>" +
     '<div class="body"><span class="fmt">' + p.kind + ", " + p.format + "</span><h3>" + p.title + "</h3><p>" + p.desc + '</p><p class="price">From ' + money(p.price) + "</p>" +
     '<div class="row"><button class="btn ghost" type="button" data-id="' + p.id + '">View Design</button>' +
     '<a class="btn" target="_blank" rel="noopener" href="' + wa(enquiry(p)) + '">WhatsApp</a></div></div></article>';
@@ -101,14 +104,11 @@ function render() {
   $("#sections").innerHTML = CATEGORIES.map((c, i) =>
     '<section class="cat' + (i % 2 ? " alt" : "") + '" id="' + c.id + '"><div class="wrap"><h2>' + c.title + '</h2><p class="lead">' + c.blurb + '</p><div class="grid">' +
     PRODUCTS.filter(p => p.cat === c.id).map(card).join("") + "</div></div></section>").join("");
-  $("#galleryGrid").innerHTML = GALLERY.map((g, i) => {
-    const pic = "images/gallery/" + g.slug + ".jpg";
-    const vid = g.video === false ? "" : '<video src="images/gallery/' + (g.video || g.slug + ".mp4") + '" poster="' + pic + '" muted loop playsinline preload="none"></video>';
-    return '<a class="g rv t' + (i % 4 + 1) + '" target="_blank" rel="noopener" href="' + wa("Hi " + CONFIG.brand + ", I love the " + g.title + " concept. Can you design something like it for me?") + '">' +
-      img(pic, g.title + " invitation concept") + vid + "<span><b>" + g.title + "</b>" + g.text + "</span></a>";
-  }).join("");
+  $("#galleryGrid").innerHTML = GALLERY.map((g, i) =>
+    '<a class="g rv t' + (i % 4 + 1) + '" target="_blank" rel="noopener" href="' + wa("Hi " + CONFIG.brand + ", I love the " + g.title + " concept. Can you design something like it for me?") + '">' +
+    media("images/gallery/" + g.slug, g.title + " invitation concept") + "<span><b>" + g.title + "</b>" + g.text + "</span></a>").join("");
   $("#whyGrid").innerHTML = WHY.map((w, i) =>
-    '<article class="w rv t' + (i % 4 + 1) + '">' + img("images/why/" + w.slug + ".jpg", w.title) + "<div><h3>" + w.title + "</h3><p>" + w.text + "</p></div></article>").join("");
+    '<article class="w rv t' + (i % 4 + 1) + '">' + media("images/why/" + w.slug, w.title) + "<div><h3>" + w.title + "</h3><p>" + w.text + "</p></div></article>").join("");
   $("#igGrid").innerHTML = GALLERY.slice(0, 6).map((g, i) =>
     '<a class="ig t' + (i % 4 + 1) + '" target="_blank" rel="noopener" href="' + CONFIG.instagram + '" aria-label="Open Carftora on Instagram">' + img("images/gallery/" + g.slug + ".jpg", g.title) + "</a>").join("");
   $("#plans").innerHTML = PLANS.map(p =>
@@ -134,8 +134,9 @@ function openPreview(id) {
   $("#mDesc").textContent = p.desc;
   $("#mPrice").textContent = "Starting at " + money(p.price);
   $("#mMedia").className = "mmedia t" + p.tone;
-  $("#mMedia").innerHTML = img(pimg(p), p.title + " invitation preview");
+  $("#mMedia").innerHTML = media(pbase(p), p.title + " invitation preview");
   $("#mWa").href = wa(enquiry(p));
+  $$("#mMedia video").forEach(wire);
   if (dlg.showModal) dlg.showModal(); else window.open($("#mWa").href, "_blank");
 }
 
@@ -157,6 +158,7 @@ function bind() {
     if ((e.key === "Enter" || e.key === " ") && e.target.matches(".media[data-id]")) { e.preventDefault(); openPreview(e.target.dataset.id); }
   });
   $("#mClose").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("close", () => { $("#mMedia").innerHTML = ""; });
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 
   $("#enq").addEventListener("submit", e => {
@@ -206,22 +208,25 @@ function dust() {
   })();
 }
 
+let vo = null;
+function wire(v) {
+  v.muted = true;
+  v.addEventListener("playing", () => v.parentNode.classList.add("vid"));
+  v.addEventListener("error", () => {
+    if (location.search.indexOf("debug") < 0) { v.remove(); return; }
+    const src = v.getAttribute("src");
+    const note = m => v.parentNode.insertAdjacentHTML("beforeend", '<em class="dbg">' + m + "</em>");
+    fetch(src, { method: "HEAD" })
+      .then(r => note(r.ok ? "Video file found (" + src + ") but this browser cannot play it. Convert it to MP4 H.264 with AAC audio." : "Video file not found (" + r.status + "): " + src))
+      .catch(() => note("Could not check " + src));
+  });
+  if (vo) vo.observe(v);
+}
+
 function videos() {
   if (!("IntersectionObserver" in window)) return;
-  const vo = new IntersectionObserver(es => es.forEach(en => { en.isIntersecting ? en.target.play().catch(() => {}) : en.target.pause(); }), { threshold: .4 });
-  $$(".g video").forEach(v => {
-    v.muted = true;
-    v.addEventListener("playing", () => v.parentNode.classList.add("vid"));
-    v.addEventListener("error", () => {
-      if (location.search.indexOf("debug") < 0) { v.remove(); return; }
-      const src = v.getAttribute("src");
-      const note = m => v.parentNode.insertAdjacentHTML("beforeend", '<em class="dbg">' + m + "</em>");
-      fetch(src, { method: "HEAD" })
-        .then(r => note(r.ok ? "Video file found (" + src + ") but this browser cannot play it. Convert it to MP4 H.264 with AAC audio." : "Video file not found (" + r.status + "): " + src))
-        .catch(() => note("Could not check " + src));
-    });
-    vo.observe(v);
-  });
+  vo = new IntersectionObserver(es => es.forEach(en => { en.isIntersecting ? en.target.play().catch(() => {}) : en.target.pause(); }), { threshold: .4 });
+  $$("video[data-v]").forEach(wire);
 }
 
 render();
