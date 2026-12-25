@@ -6,12 +6,27 @@
 <title>Carftora | Digital Invitation Studio</title>
 <meta name="description" content="Carftora designs luxury digital invitations: royal wedding invitations, cinematic wedding videos, PDF cards, engagement, birthday, baby shower, save the date and greeting cards, delivered on WhatsApp.">
 <meta name="theme-color" content="#FBF8F2">
+<script>
+/* Opening intro: play once per browsing session. Add ?intro to the address to preview it again. */
+(function(){try{var d=document.documentElement;
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+if(!/[?&]intro(=|&|$)/.test(location.search)&&sessionStorage.getItem("carftoraIntroSeen"))return;
+sessionStorage.setItem("carftoraIntroSeen","1");d.classList.add("intro-on");
+setTimeout(function(){d.classList.remove("intro-on","intro-open","intro-skip")},6500);}catch(e){}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Welcome to Carftora">
+  <div class="intro-light" aria-hidden="true"></div>
+  <div class="intro-doors" aria-hidden="true"><div class="door l"><i></i></div><div class="door r"><i></i></div></div>
+  <canvas class="intro-sparks" id="introSparks" aria-hidden="true"></canvas>
+  <div class="intro-brand"><b>CARFTORA</b><i></i><span>Every Invitation Begins a Story</span></div>
+  <button class="intro-skip" id="introSkip" type="button">Skip Intro</button>
+</div>
 <div class="bg-live" aria-hidden="true"></div>
 <canvas id="dust" aria-hidden="true"></canvas>
 
