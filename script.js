@@ -229,6 +229,75 @@ function videos() {
   $$("video[data-v]").forEach(wire);
 }
 
+/* Opening intro: the doors and logo are pure CSS. This adds the sparkles, the skip button and the clean-up.
+   If anything goes wrong the intro is removed and the homepage shows normally. */
+(function intro() {
+  const root = document.documentElement, el = $("#intro");
+  if (!el) return;
+  if (!root.classList.contains("intro-on")) { el.remove(); return; }
+  const t0 = performance.now(), timers = [];
+  let done = false, raf = 0, onResize = null;
+  const onKey = e => { if (e.key === "Escape") skip(); };
+  const finish = () => {
+    if (done) return; done = true;
+    cancelAnimationFrame(raf); timers.forEach(clearTimeout);
+    if (onResize) window.removeEventListener("resize", onResize);
+    document.removeEventListener("keydown", onKey);
+    root.classList.remove("intro-on", "intro-open", "intro-skip");
+    el.remove();
+  };
+  const skip = () => {
+    if (done || performance.now() - t0 > 4000) return;
+    timers.forEach(clearTimeout); timers.length = 0;
+    root.classList.add("intro-open", "intro-skip");
+    timers.push(setTimeout(finish, 550));
+  };
+  try {
+    const btn = $("#introSkip");
+    btn.addEventListener("click", skip);
+    document.addEventListener("keydown", onKey);
+    btn.focus({ preventScroll: true });
+    timers.push(setTimeout(() => root.classList.add("intro-open"), 2300));
+    timers.push(setTimeout(finish, 4700));
+
+    const cv = $("#introSparks"), cx = cv.getContext("2d");
+    if (cx) {
+      let w = 0, h = 0, ps = [], acc = 0, last = t0;
+      const size = () => { w = cv.width = window.innerWidth; h = cv.height = window.innerHeight; };
+      onResize = size; size(); window.addEventListener("resize", size);
+      const spawn = e => {
+        const burst = e > 1.8;
+        ps.push({
+          x: burst ? w / 2 + (Math.random() - .5) * 8 : w / 2 + (Math.random() - .5) * Math.min(w, 420),
+          y: burst ? Math.random() * h : h / 2 + (Math.random() - .5) * Math.min(h, 320),
+          vx: burst ? (Math.random() < .5 ? -1 : 1) * (25 + Math.random() * 110) : (Math.random() - .5) * 14,
+          vy: -6 - Math.random() * 26, r: .8 + Math.random() * 1.8, age: 0, life: 1.4 + Math.random() * 1.5, ph: Math.random() * 6
+        });
+      };
+      const tick = now => {
+        if (done) return;
+        const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now;
+        const e = (now - t0) / 1000;
+        acc += (e < 1.8 ? 7 : e < 3.7 ? 55 : 0) * dt;
+        while (acc >= 1) { acc--; if (ps.length < 90) spawn(e); }
+        cx.clearRect(0, 0, w, h);
+        ps = ps.filter(p => (p.age += dt) < p.life);
+        ps.forEach(p => {
+          p.x += p.vx * dt; p.y += p.vy * dt;
+          const a = Math.sin(p.age / p.life * Math.PI) * (.6 + .4 * Math.sin(p.age * 9 + p.ph));
+          cx.globalAlpha = Math.max(0, a) * .25; cx.fillStyle = "#EBCB86";
+          cx.beginPath(); cx.arc(p.x, p.y, p.r * 3.2, 0, 6.283); cx.fill();
+          cx.globalAlpha = Math.max(0, a); cx.fillStyle = "#F6E2A0";
+          cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill();
+        });
+        cx.globalAlpha = 1;
+        raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }
+  } catch (err) { finish(); }
+})();
+
 render();
 bind();
 dust();
